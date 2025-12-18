@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+</head>
+<body>
+
+  <h2 id="output"></h2>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      document.getElementById("output").innerText = "Not authenticated";
+    } else {
+      const payload = JSON.parse(token); // frontend decoding
+      const role = payload.role;
+
+      if (role === "SUPERADMIN") {
+        document.getElementById("output").innerText = "This is Super Admin";
+      } else if (role === "ADMIN") {
+        document.getElementById("output").innerText = "This is Admin";
+      } else if (role === "EMPLOYEE") {
+        document.getElementById("output").innerText = "This is Employee";
+      }
+    }
+  </script>
+
+</body>
+</html>
